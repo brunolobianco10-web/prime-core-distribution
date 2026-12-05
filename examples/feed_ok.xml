@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Fictional feed / Fonte fictícia</title>
+<item><title>Example record A</title><link>https://example.org/items/A</link></item>
+<item><title>Duplicate A</title><link>https://example.org/items/A</link></item>
+<item><title>Example record B</title><link>https://example.org/items/B</link></item>
+</channel></rss>

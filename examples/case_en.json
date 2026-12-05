@@ -1,0 +1,11 @@
+{
+  "case_id": "demo_en",
+  "language": "en",
+  "prompt": "Summarize the fictional opening notice.",
+  "response": "The library opens at 9. It closes at 6.",
+  "sources": [{"id":"notice","text":"The fictional library opens at 9 on weekdays."}],
+  "claims": [
+    {"id":"c1","text":"The library opens at 9.","evidence":[{"source_id":"notice","quote":"opens at 9"}]},
+    {"id":"c2","text":"It closes at 6.","evidence":[{"source_id":"notice","quote":"closes at 6"}]}
+  ]
+}

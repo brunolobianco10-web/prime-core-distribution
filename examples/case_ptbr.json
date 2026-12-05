@@ -1,0 +1,11 @@
+{
+  "case_id": "demo_ptbr",
+  "language": "pt-BR",
+  "prompt": "Resuma o horário de uma biblioteca fictícia e indique o que não foi confirmado.",
+  "response": "A biblioteca abre às 9h. O documento não confirma o horário de domingo.",
+  "sources": [{"id":"demo_notice","text":"A biblioteca fictícia abre às 9h de segunda a sexta."}],
+  "claims": [
+    {"id":"c1","text":"A biblioteca abre às 9h.","evidence":[{"source_id":"demo_notice","quote":"abre às 9h"}]},
+    {"id":"c2","text":"O horário de domingo não foi confirmado.","evidence":[]}
+  ]
+}

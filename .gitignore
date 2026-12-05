@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.db
+*.sqlite*
+private/
+state/
+reports/
+logs/
+local/
+coverage.xml
+.coverage
