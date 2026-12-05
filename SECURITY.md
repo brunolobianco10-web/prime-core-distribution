@@ -17,3 +17,21 @@ Reporte vulnerabilidades em canal privado aprovado pelo mantenedor. Não poste c
 UTF-8 declarations, RSS structure and reference syntax are checked more strictly. The scanner rejects DTD/entity declarations, oversized inputs, unexpected RSS versions/channel counts and explicit URL credentials, backslashes and control characters. URL checks remain syntactic: no network, DNS or ownership verification. The application still requires trusted local paths; it is not a sandbox or a full XML schema validator. Do not expose it as an untrusted multi-user service without a separate security review.
 
 Declarações UTF-8, estrutura RSS e sintaxe de referências são verificadas com maior rigor. O coletor rejeita DTD/entidades, entradas excessivas, versões/quantidades de canais RSS inesperadas e credenciais explícitas, barras invertidas e caracteres de controle em URLs. A validação de URL continua sintática, sem rede, DNS ou verificação de titularidade. A aplicação exige caminhos locais confiáveis; não é sandbox nem validador completo de esquema XML. Não expor como serviço multiusuário sem auditoria específica.
+
+## Responsible disclosure / Divulgação responsável
+
+**Policy for private review; no public release yet. / Política para revisão privada; ainda sem lançamento público.**
+
+## English
+Supported scope: the currently reviewed PRIME CORE Open candidate, offline CLI and its synthetic fixtures. The separate private core, third-party infrastructure and real user data are out of scope. Do not access third-party systems or submit confidential data. This project is not a production sandbox or a comprehensive XML validator.
+
+Report privately through GitHub's Report a vulnerability form in the Security tab once it is enabled. During private review, use the maintainer-approved private channel (to be confirmed before launch). If no private channel is available, ask for a contact route without disclosing the vulnerability. Do not open a public issue containing exploit details, credentials or private data. Provide version, affected component, minimal synthetic reproduction, observed/expected result and impact; redact secrets and identities. No bounty is promised.
+
+Proposed service targets, subject to maintainer availability: acknowledgement within 7 calendar days, initial triage within 14, progress updates as appropriate. Triage severity and scope, reproduce privately, prepare regression tests and fixes, run CI and coordinate disclosure with the reporter. Agree a reasonable disclosure date based on impact and remediation; no automatic publication. Credit only with consent. No promise of a fixed resolution date or blanket legal safe harbor.
+
+## Português brasileiro
+Escopo: candidato PRIME CORE Open atualmente revisado, CLI offline e exemplos sintéticos. Núcleo privado separado, infraestrutura de terceiros e dados reais estão fora do escopo. Não acessar sistemas de terceiros nem enviar dados confidenciais. O projeto não é sandbox de produção nem validador XML integral.
+
+Reporte de forma privada pelo formulário Report a vulnerability na aba Security quando habilitado. Na revisão privada, utilize canal aprovado pelo mantenedor (a confirmar antes do lançamento). Sem canal disponível, solicite contato sem revelar a falha. Não abra issue pública contendo detalhes de exploração, credenciais ou dados privados. Informe versão, componente, reprodução sintética mínima, resultado observado/esperado e impacto; oculte segredos e identidades. Não há recompensa prometida.
+
+Metas propostas, sujeitas à disponibilidade: confirmação em até 7 dias corridos, triagem inicial em até 14 dias e atualizações conforme o caso. Classificar gravidade e escopo, reproduzir em privado, preparar testes de regressão e correção, executar CI e coordenar divulgação com o relator. Acordar data razoável de divulgação conforme impacto e remediação, sem publicação automática. Crédito somente mediante consentimento. Sem promessa de prazo fixo de solução ou imunidade jurídica ampla.
