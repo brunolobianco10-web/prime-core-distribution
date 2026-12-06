@@ -1,10 +1,16 @@
 # Changelog / Histórico
 
+## RC2 — release readiness / preparação do lançamento
+
+Harmonized bilingual release-candidate documentation, responsible disclosure and contribution gates. No application, test or license changes. This entry does not certify that repository security settings are enabled or that a public release has occurred.
+
+Harmonização dos documentos bilíngues da versão candidata, divulgação responsável e controles de contribuição. Sem alterações na aplicação, testes ou licença. Este registro não certifica que as configurações de segurança foram habilitadas ou que houve lançamento público.
+
 ## 2.0.0rc2 — private review / revisão privada
 
-Corrected RSS version and channel-count checks, rejected misplaced items and unsupported declared XML encodings, tightened URL syntax, and added regression tests for malformed structures, valid empty feeds, UTF-8/BOM, safe diagnostics and partial/total failure. The offline scope and human-review gate remain unchanged. The selected Open Core software and documentation are licensed under MIT; copyright attribution was corrected to Bruno da Silva Lo Bianco (2026). This consolidated candidate remains private and is not authorized for public release.
+Corrected RSS version and channel-count checks, rejected misplaced items and unsupported declared XML encodings, tightened URL syntax, and added regression tests for malformed structures, valid empty feeds, UTF-8/BOM, safe diagnostics and partial/total failure. The offline scope and human-review gate remain unchanged. The selected Open Core software and documentation are licensed under MIT; copyright attribution was corrected to Bruno da Silva Lo Bianco (2026). At that stage, this consolidated candidate was private and had not been authorized for public release.
 
-Corrigida validação de versão e quantidade de canais RSS, rejeitados itens fora do canal e declarações XML incompatíveis, reforçada sintaxe de URL e adicionados testes de regressão para estruturas inválidas, fontes vazias válidas, UTF-8/BOM, diagnósticos seguros e falha parcial/total. O escopo offline e a revisão humana permanecem inalterados. O software e a documentação selecionados do Open Core são licenciados sob MIT; a atribuição de direitos autorais foi corrigida para Bruno da Silva Lo Bianco (2026). Este candidato consolidado permanece privado e não está autorizado para lançamento público.
+Corrigida validação de versão e quantidade de canais RSS, rejeitados itens fora do canal e declarações XML incompatíveis, reforçada sintaxe de URL e adicionados testes de regressão para estruturas inválidas, fontes vazias válidas, UTF-8/BOM, diagnósticos seguros e falha parcial/total. O escopo offline e a revisão humana permanecem inalterados. O software e a documentação selecionados do Open Core são licenciados sob MIT; a atribuição de direitos autorais foi corrigida para Bruno da Silva Lo Bianco (2026). Naquela etapa, o candidato consolidado estava privado e sem autorização de lançamento público.
 
 ## 2.0.0rc1 — review only / somente revisão
 
