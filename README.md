@@ -1,6 +1,6 @@
 # PRIME CORE Open — 2.0.0rc2
 
-**Review candidate — not yet released.** [Português brasileiro](README.pt-BR.md)
+**Release candidate (RC2) — experimental, not production-ready.** [Português brasileiro](README.pt-BR.md)
 
 PRIME CORE Open is a small, auditable Python toolkit for experimenting with evidence-based AI evaluation and supervised information pipelines. Its design separates deterministic checks from human judgment. The public edition uses synthetic examples and does not include the original project's private configuration, history or operational data.
 
@@ -38,4 +38,4 @@ Copyright (c) 2026 Bruno da Silva Lo Bianco.
 
 Developed as an independent project under the maintainer's direction with AI assistance. The maintainer has confirmed the rights or permissions necessary to license the selected components. The license does not extend to the separate private core, its operational data, confidential materials or other excluded components.
 
-This repository remains a private review candidate; a public release has not been authorized. The MIT license terms govern copies of the covered software; repository visibility and release approval are separate decisions.
+The MIT license governs copies of the covered software. Repository visibility, release status and acceptance of contributions are separate decisions. Contributions are subject to [maintainer review and repository controls](CONTRIBUTING.md).
