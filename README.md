@@ -26,6 +26,8 @@ python -m prime_core scan examples/feed_ok.xml examples/feed_bad.xml
 
 The last example intentionally exits with code 2 and reports degraded source health. A successful evaluation command means the checks ran; it is not approval of the answer. See [architecture](docs/ARCHITECTURE.md), [evaluation rubric](docs/RUBRIC.md), [security](SECURITY.md) and [contributing](CONTRIBUTING.md).
 
+For representative JSON outputs and exit codes 0, 2 and 3, see the [bilingual CLI quickstart](docs/QUICKSTART.md).
+
 ## Roadmap (not implemented)
 
 Optional model-provider adapters, independent source verification, expanded PT-BR evaluation datasets with consent and licenses, calibration studies, and metrics for human agreement. Any future network/model integration requires explicit approval, privacy controls and cost limits.
