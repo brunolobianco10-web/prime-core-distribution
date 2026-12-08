@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import hashlib
+import math
 from pathlib import Path
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
@@ -29,7 +30,13 @@ def read_json(path: Path):
         return result
     def invalid_constant(_):
         raise ValueError('nonfinite_json_number')
-    return json.loads(read_bounded(path).decode("utf-8-sig"), object_pairs_hook=pairs, parse_constant=invalid_constant)
+    def finite_float(value):
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError('nonfinite_json_number')
+        return number
+    return json.loads(read_bounded(path).decode("utf-8-sig"), object_pairs_hook=pairs,
+                      parse_constant=invalid_constant, parse_float=finite_float)
 
 def require_text(value, field, limit=8000):
     if not isinstance(value, str) or not value.strip() or len(value) > limit:
