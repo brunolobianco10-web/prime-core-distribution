@@ -26,6 +26,8 @@ python -m prime_core scan examples/feed_ok.xml examples/feed_bad.xml
 
 O último exemplo termina intencionalmente com código 2 e informa cobertura degradada. Executar a avaliação com sucesso não significa aprovar a resposta. Consulte [arquitetura](docs/ARCHITECTURE.md), [rubrica](docs/RUBRIC.md), [segurança](SECURITY.md) e [contribuição](CONTRIBUTING.md).
 
+Para exemplos de saídas JSON e códigos 0, 2 e 3, consulte o [guia rápido bilíngue da CLI](docs/QUICKSTART.md).
+
 ## Roadmap (não implementado)
 
 Adaptadores opcionais de modelos, verificação independente de fontes, ampliação de conjuntos PT-BR com consentimento e licenças, calibração e métricas de concordância humana. Integrações futuras com rede ou modelos exigem aprovação, privacidade e limites de custo.
