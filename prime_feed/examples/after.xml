@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Biblioteca de exemplo</title>
+  <id>https://example.org/</id>
+  <updated>2026-12-02T12:00:00Z</updated>
+  <author><name>Biblioteca</name></author>
+  <entry>
+    <title>Oficina de escrita</title><link href="https://example.org/workshop"/>
+    <id>https://example.org/workshop</id><updated>2026-12-01T12:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Clube de poesia</title><link href="https://example.org/poetry"/>
+    <id>https://example.org/poetry</id><updated>2026-12-02T12:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Leitura de domingo</title><link href="https://example.org/reading"/>
+    <id>https://example.org/reading</id><updated>2026-12-02T12:00:00Z</updated>
+  </entry>
+</feed>

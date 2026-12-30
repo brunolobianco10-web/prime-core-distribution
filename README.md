@@ -1,41 +1,36 @@
-# PRIME CORE Open — 2.0.0rc2
+# PRIME CORE Open · Offline feed tools
 
-**Release candidate (RC2) — experimental, not production-ready.** [Português brasileiro](README.pt-BR.md)
+[Português brasileiro](README.pt-BR.md) · [MIT](LICENSE) · [Changes](CHANGELOG.md)
 
-PRIME CORE Open is a small, auditable Python toolkit for experimenting with evidence-based AI evaluation and supervised information pipelines. Its design separates deterministic checks from human judgment. The public edition uses synthetic examples and does not include the original project's private configuration, history or operational data.
+A library published three events on Monday and three on Tuesday. Which events changed? These Python tools read local RSS 2.0 and Atom files, measure source availability and compare entries by URL. The examples are fictional. The tools use the standard library and run without a network connection.
 
-## What works in this candidate
+## Try the examples
 
-- Checks whether a quoted passage exists verbatim in a supplied source, and identifies missing references or mismatches.
-- Reads local RSS 2.0/Atom snapshots, counts duplicates and invalid records, and distinguishes healthy, degraded and unavailable source coverage. RC2 rejects unsupported XML encoding declarations, RSS versions other than 2.0, missing/multiple direct channels and misplaced root-level items. Empty but structurally supported snapshots remain valid; this is a limited parser, not full RSS/Atom schema certification.
-- Provides a bilingual review rubric and explicit human-review gates.
-- Runs offline without credentials, model APIs, external dependencies or network access in the application.
-
-Literal matches do **not** prove entailment, factual correctness or overall answer quality. Claims and sources are supplied by the reviewer. The toolkit does not automatically extract every claim, validate external URLs, browse, contact third parties, or run autonomous LLM agents.
-
-## Quick start
-
-From the repository root, using Python 3.11 or later:
+Use Python 3.11 or later from the repository root. No packages, account or credentials are needed.
 
 ```bash
-python -m unittest discover -s tests -v
-python -m prime_core evaluate examples/case_en.json
 python -m prime_core scan examples/feed_ok.xml
-python -m prime_core scan examples/feed_ok.xml examples/feed_bad.xml
+python -m prime_feed inspect prime_feed/examples/before.xml
+python -m prime_feed diff prime_feed/examples/before.xml prime_feed/examples/after.xml
+python -m unittest discover -s tests -v
 ```
 
-The last example intentionally exits with code 2 and reports degraded source health. A successful evaluation command means the checks ran; it is not approval of the answer. See [architecture](docs/ARCHITECTURE.md), [evaluation rubric](docs/RUBRIC.md), [security](SECURITY.md) and [contributing](CONTRIBUTING.md).
+| Command | Question | What the example shows |
+| --- | --- | --- |
+| `scan` | Which files could be read? | Three entries, two distinct valid links and one repeated link. |
+| `inspect` | Is a file suitable for comparison? | Three distinct links, with no invalid rows or conflicting titles. |
+| `diff` | Which entries changed between two copies of the same feed? | One appeared, one went missing, one changed title and one stayed the same. |
 
-## Roadmap (not implemented)
+An item may have fallen outside the current publication window. Check the original notice before concluding that an event was canceled. An unreadable file always suppresses the comparison.
 
-Optional model-provider adapters, independent source verification, expanded PT-BR evaluation datasets with consent and licenses, calibration studies, and metrics for human agreement. Any future network/model integration requires explicit approval, privacy controls and cost limits.
+## Input and output
 
-## Licensing
+- Use only synthetic, trusted local files with a `.xml`, `.rss` or `.atom` extension. Each must be UTF-8, at most 1,000,000 bytes and contain at most 100 entries. Avoid personal, regulated or confidential data, credentials and private links.
+- The scanner accepts 1–20 files. For a partial failure, run `python -m prime_core scan examples/feed_ok.xml examples/feed_bad.xml` (exit 2). Try `python -m prime_core scan examples/feed_bad.xml` for total failure (exit 3). A readable file may still contain invalid entries. Check `counts.invalid` even after exit 0.
+- The commands print JSON with counts, positions or diagnostic codes. They omit titles, links and file paths. The reader implements a subset of RSS and Atom and never fetches a link.
 
-The software and accompanying documentation in this sanitized repository are licensed under the [MIT License](LICENSE).
+See the [comparison guide](prime_feed/README.md), [architecture and limits](docs/ARCHITECTURE.md), [security policy](SECURITY.md) and [contribution guide](CONTRIBUTING.md).
 
-Copyright (c) 2026 Bruno da Silva Lo Bianco.
+## Development version
 
-Developed as an independent project under the maintainer's direction with AI assistance. The maintainer has confirmed the rights or permissions necessary to license the selected components. The license does not extend to the separate private core, its operational data, confidential materials or other excluded components.
-
-The MIT license governs copies of the covered software. Repository visibility, release status and acceptance of contributions are separate decisions. Contributions are subject to [maintainer review and repository controls](CONTRIBUTING.md).
+This is a breaking change from 2.0.0rc2. Only the feed tools remain in active development. See the [migration notes and source history](CHANGELOG.md) before updating a previous installation. Development included AI assistance. The [MIT license](LICENSE) covers the published software and documentation.

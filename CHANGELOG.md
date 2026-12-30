@@ -1,5 +1,19 @@
 # Changelog / Histórico
 
+## 3.0.0.dev0 · Unreleased / Em desenvolvimento
+
+**Breaking change.** This distribution now focuses on offline RSS and Atom processing. The earlier AI response evaluation workflow, its `evaluate` command, JSON case reader, samples and rubric were retired. The [2.0.0rc2 source tree](https://github.com/brunolobianco10-web/prime-core-distribution/tree/e1d8bc1b591b6be601bf2eb251287e66fb6737d7) remains in Git history. There is no replacement for evaluating responses in this version.
+
+- Keep `python -m prime_core scan` for coverage. Copy both packages when updating. Reports omit the former `human_review_required`, `model_calls` and `external_actions` fields. Parsed titles are no longer truncated.
+- Use `python -m prime_feed inspect` and `diff` to locate ambiguous entries or compare snapshots. This incorporates the feed work from #11 and the relevant boundary tests from #10 with a shared, stricter reader. Misplaced records fail parsing. Multiple titles or competing alternate links make an item invalid.
+- The commands accept regular local XML, RSS and Atom files and avoid echoing rejected arguments. Check [input limits](docs/ARCHITECTURE.md) before upgrading.
+
+**Mudança incompatível.** A distribuição agora se dedica ao processamento local de RSS e Atom. Foram retirados o fluxo de avaliação de respostas de IA, o comando `evaluate`, o leitor de casos JSON, os exemplos e a rubrica correspondentes. A [versão 2.0.0rc2](https://github.com/brunolobianco10-web/prime-core-distribution/tree/e1d8bc1b591b6be601bf2eb251287e66fb6737d7) permanece no histórico do Git. Esta versão não oferece substituto para avaliar respostas.
+
+- Continue usando `python -m prime_core scan` para medir a cobertura. Mantenha os dois pacotes ao atualizar. Saíram do relatório os campos `human_review_required`, `model_calls` e `external_actions`. O leitor preserva os títulos completos.
+- Use `python -m prime_feed inspect` e `diff` para localizar ambiguidades e comparar arquivos. A mudança incorpora o trabalho de feeds da proposta #11 e os testes de limites pertinentes da #10 com um leitor compartilhado mais rigoroso. Registros fora de lugar impedem a leitura. Títulos múltiplos ou links alternativos concorrentes invalidam o item.
+- Os comandos aceitam arquivos locais regulares XML, RSS e Atom e omitem os argumentos rejeitados nas mensagens de erro. Consulte os [limites de entrada](docs/ARCHITECTURE.md) antes da atualização.
+
 ## RC2 — release readiness / preparação do lançamento
 
 Harmonized bilingual release-candidate documentation, responsible disclosure and contribution gates. No application, test or license changes. This entry does not certify that repository security settings are enabled or that a public release has occurred.
