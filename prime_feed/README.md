@@ -1,0 +1,38 @@
+# PRIME Feed
+
+[Português brasileiro](README.pt-BR.md) · [MIT license](LICENSE)
+
+Compare two local copies of a publication feed. A library posts three events on Monday and three on Tuesday. Did anything change? The [first file](examples/before.xml) and [second file](examples/after.xml) have equal counts, yet one event appeared, one dropped out and one title changed.
+
+## Try it offline
+
+Use Python 3.11+ from the directory containing `prime_feed/`. You can copy that folder alone, including the examples, tests and license. No package installation is required.
+
+```bash
+python -m prime_feed inspect prime_feed/examples/before.xml
+python -m prime_feed diff prime_feed/examples/before.xml prime_feed/examples/after.xml
+python -m unittest discover -s prime_feed/tests -v
+```
+
+The first command checks a file for invalid entries, duplicates and conflicting titles. The second compares the two files in the order supplied. Here is how to read the example's JSON report. Positions start at 1.
+
+| Result | Where to look | What happened |
+|---|---|---|
+| `added` | After, entry 2 | Clube de poesia appeared. |
+| `missing` | Before, entry 3 | Feira do livro left the feed. A shorter publication window can explain this. |
+| `retitled` | Before 1 → after 3 | The reading changed from Saturday to Sunday in the title. Check the original notice to confirm the date. |
+| `unchanged` | Count of 1 | Oficina de escrita kept its URL and title despite moving. |
+
+## Comparison rules
+
+- Choose two snapshots of **the same source**, older first. The application does not fetch links, verify origin, infer dates or check whether an event was canceled.
+- Each entry needs a single title with text and no nested elements, and one HTTPS link. Atom uses the alternate link, including an omitted `rel`. Multiple alternates are ambiguous. The URL check requires a dotted host, no credentials, at most 2,048 characters, and no port other than 443.
+- Matching uses the exact URL after XML decoding and trimming. A changed query or path can appear as a missing item and an addition. Identical repeats count once. Two titles for one URL in the same file block comparison. Only the title and URL determine changes.
+- Supply UTF-8 RSS 2.0 with one direct channel and direct items, or Atom with direct entries in the Atom namespace. Each file can contain up to 1,000,000 bytes and 100 entries. DTDs and entity declarations are rejected. This reader checks a subset of the formats. A supported empty feed is valid.
+- The JSON contains counts, positions and diagnostic codes. It omits titles, links and paths. Use the synthetic samples for tests and avoid confidential input.
+
+## Exit codes
+
+A usable report returns `0`. If one side fails, `diff` returns `2` (`partial_error`). If both fail, it returns `3` (`all_sources_failed`). In either case `changes` and `positions` are `null`. An unusable `inspect` input returns `3`. The CLI groups missing, unreadable and oversized files under `snapshot_unavailable`.
+
+PRIME Feed builds on the public RSS/Atom reader in PRIME CORE Open. The standalone code has its own stricter comparison rules and no runtime dependency on the evaluation toolkit. Developed with AI assistance. The examples are fictional.

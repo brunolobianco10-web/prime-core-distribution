@@ -1,5 +1,11 @@
 # Changelog / Histórico
 
+## Unreleased / Em desenvolvimento
+
+Added [PRIME Feed](prime_feed/README.md), a standalone offline tool to inspect a local feed and compare two RSS or Atom snapshots. Includes synthetic examples and tests for conflicting links, failed reads and operation without `prime_core`. The existing evaluation and coverage commands are unchanged.
+
+Adicionado o [PRIME Feed](prime_feed/README.pt-BR.md), aplicativo independente para inspecionar um feed local e comparar dois arquivos RSS ou Atom sem conexão. Inclui exemplos fictícios e testes de links ambíguos, falhas de leitura e execução sem `prime_core`. Os comandos existentes de avaliação e cobertura permanecem inalterados.
+
 ## RC2 — release readiness / preparação do lançamento
 
 Harmonized bilingual release-candidate documentation, responsible disclosure and contribution gates. No application, test or license changes. This entry does not certify that repository security settings are enabled or that a public release has occurred.

@@ -4,6 +4,10 @@
 
 PRIME CORE Open is a small, auditable Python toolkit for experimenting with evidence-based AI evaluation and supervised information pipelines. Its design separates deterministic checks from human judgment. The public edition uses synthetic examples and does not include the original project's private configuration, history or operational data.
 
+## Compare saved feeds with [PRIME Feed](prime_feed/README.md)
+
+Use `python -m prime_feed diff prime_feed/examples/before.xml prime_feed/examples/after.xml` to find new, missing and retitled publications. PRIME Feed runs from its own folder with Python's standard library. The original `prime_core scan` command still checks source coverage, and `prime_core evaluate` still checks quotations.
+
 ## What works in this candidate
 
 - Checks whether a quoted passage exists verbatim in a supplied source, and identifies missing references or mismatches.

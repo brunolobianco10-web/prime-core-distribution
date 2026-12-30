@@ -39,3 +39,13 @@ Sucesso de regressão é independente da disponibilidade e da qualidade. O colet
 The scanner decodes UTF-8 (optional BOM) before parsing and rejects an XML declaration specifying another encoding. RSS requires version 2.0 and exactly one direct channel; direct root-level items are rejected. Atom keeps its namespace-based parsing. A valid empty snapshot is not a source failure. Validation is a deliberately limited structural profile, not a complete RSS/Atom schema or a guarantee of source accuracy. Structural failures use fixed error codes and contribute to partial/total failure counts.
 
 O coletor decodifica UTF-8 (BOM opcional) e rejeita declaração XML com outra codificação. RSS exige versão 2.0 e exatamente um canal direto; itens diretamente na raiz são rejeitados. Atom mantém o processamento pelo namespace. Snapshot válido e vazio não é falha de fonte. Trata-se de perfil estrutural limitado, não validação completa do esquema RSS/Atom nem garantia de precisão. Falhas estruturais usam códigos fixos e entram nas contagens de falha parcial ou total.
+
+## PRIME Feed
+
+[PRIME Feed](../prime_feed/README.md) compares snapshots of a single publication. Its reader adapts the public scanner's validation rules. It requires unambiguous titles and links and keeps the complete title for comparisons. The scanner in `prime_core` retains its original behavior for source coverage. Neither package imports the other.
+
+`snapshots.py` reads bounded XML. `changes.py` indexes the first occurrence of each URL and compares the two indexes in input order. The CLI emits only counts, positions and diagnostics. A failed input or a conflicting title suppresses the comparison. Integration tests run PRIME Feed in a separate process with only its own folder present.
+
+O [PRIME Feed](../prime_feed/README.pt-BR.md) compara duas versões de uma publicação. O leitor adapta as regras de validação do coletor público. Exige títulos e links sem ambiguidade e compara o título completo. O coletor de `prime_core` mantém o comportamento original na análise de cobertura. Os pacotes não importam um ao outro.
+
+`snapshots.py` faz a leitura do XML com limites. `changes.py` indexa a primeira ocorrência de cada endereço e compara os índices na ordem de entrada. A interface emite apenas contagens, posições e diagnósticos. Se houver falha de leitura ou títulos conflitantes, o programa suspende a comparação. Os testes de integração verificam a execução isolada do PRIME Feed.

@@ -4,6 +4,10 @@
 
 PRIME CORE Open é um conjunto de ferramentas Python auditáveis para experimentar avaliação de IA com evidências e fluxos supervisionados de informação. A arquitetura separa verificações determinísticas de julgamento humano. A edição pública candidata utiliza exemplos sintéticos e não contém configuração privada, histórico Git ou dados operacionais do projeto original.
 
+## Compare publicações com o [PRIME Feed](prime_feed/README.pt-BR.md)
+
+Execute `python -m prime_feed diff prime_feed/examples/before.xml prime_feed/examples/after.xml` para localizar entradas novas, ausentes ou com título alterado. O PRIME Feed funciona apenas com a própria pasta e a biblioteca padrão do Python. O comando original `prime_core scan` continua verificando a cobertura das fontes, e `prime_core evaluate` continua conferindo citações.
+
 ## O que funciona nesta versão
 
 - Verifica se trechos citados existem literalmente nas fontes fornecidas e identifica referências ausentes ou divergentes.
