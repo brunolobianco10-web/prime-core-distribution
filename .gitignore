@@ -15,3 +15,18 @@ logs/
 local/
 coverage.xml
 .coverage
+
+# Keep local snapshots, diagnostics and credentials out of version control.
+*.xml
+*.rss
+*.atom
+!examples/feed_ok.xml
+!examples/feed_bad.xml
+!prime_feed/examples/before.xml
+!prime_feed/examples/after.xml
+*.log
+*.p12
+*.pfx
+*.token
+credentials*.json
+secrets*.json

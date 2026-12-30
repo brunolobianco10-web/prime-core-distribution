@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Biblioteca de exemplo</title>
+    <link>https://example.org/</link>
+    <description>Agenda fictícia</description>
+    <item><title>Leitura de sábado</title><link>https://example.org/reading</link></item>
+    <item><title>Oficina de escrita</title><link>https://example.org/workshop</link></item>
+    <item><title>Feira do livro</title><link>https://example.org/fair</link></item>
+  </channel>
+</rss>

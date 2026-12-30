@@ -1,2 +1,2 @@
-"""Offline, human-reviewed evidence and source-health toolkit."""
-__version__ = "2.0.0rc2"
+"""Offline RSS and Atom coverage reports."""
+__version__ = "3.0.0.dev0"
