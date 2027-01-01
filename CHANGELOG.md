@@ -2,6 +2,9 @@
 
 ## 3.0.0.dev0 · Unreleased / Em desenvolvimento
 
+- [Radar Fiscal](docs/RADAR.md) adds opt-in local SQLite history for structured synthetic calendars, per-field conflicts, replay-safe alerts and an offline HTML view. Existing commands keep their original comparison rules.
+- O [Radar Fiscal](docs/RADAR.pt-BR.md) acrescenta histórico local opcional em SQLite para calendários fictícios estruturados, conflitos por etapa, alertas sem repetição ao reimportar e visualização HTML. Os outros comandos mantêm as regras de comparação.
+
 **Breaking change.** This distribution now focuses on offline RSS and Atom processing. The earlier AI response evaluation workflow, its `evaluate` command, JSON case reader, samples and rubric were retired. The [2.0.0rc2 source tree](https://github.com/brunolobianco10-web/prime-core-distribution/tree/e1d8bc1b591b6be601bf2eb251287e66fb6737d7) remains in Git history. There is no replacement for evaluating responses in this version.
 
 - The scanner reads one file at a time. The shared reader builds one record at a time and rejects stray container text and miscapitalized records. Some previously accepted files will now fail instead of reporting a misleading empty feed.

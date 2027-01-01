@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:pc="urn:prime:radar:1">
+  <entry>
+    <title>Edital 04/2027 • reprodução</title>
+    <link href="https://example.net/serra/04?utm_source=feed"/>
+    <pc:notice contest="SERRA-2027-04" revision="3"/>
+    <summary>Inscrições até 17/03/2027</summary>
+  </entry>
+</feed>

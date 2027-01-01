@@ -30,3 +30,13 @@ coverage.xml
 *.token
 credentials*.json
 secrets*.json
+
+# Only these synthetic fixtures are intended for publication.
+!examples/radar/board.xml
+!examples/radar/dispute.xml
+!examples/radar/exam.xml
+!examples/radar/extension.xml
+!examples/radar/followup.xml
+!examples/radar/mirror.xml
+*.[sS][qQ][lL][iI][tT][eE]*
+radar*.html

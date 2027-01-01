@@ -4,6 +4,12 @@
 
 A library published three events on Monday and three on Tuesday. Which events changed? These Python tools check which local RSS 2.0 and Atom files are readable and compare entries by URL. The examples are fictional. The tools use the standard library and run without a network connection.
 
+## Radar Fiscal · Follow corrections across sources
+
+The same notice now says **17 March** in its description. Its title and link have not changed. A mirror republishes it, then another bulletin says **16 March**. Which date should the calendar show?
+
+[Run the offline case](docs/RADAR.md) using six synthetic RSS and Atom files. The new `radar` command groups observations by a supplied contest ID, revision and milestone. The calendar withholds disputed dates, retains the evidence and reconstructs earlier revisions. Export a [self-contained report in Portuguese](docs/RADAR.pt-BR.md) or inspect the JSON. Use a local SQLite file you control. Ordinary feeds still work with `scan`, `inspect` and `diff` below.
+
 ## Try the examples
 
 Use Python 3.11 or later from the repository root. No packages, account or credentials are needed.
