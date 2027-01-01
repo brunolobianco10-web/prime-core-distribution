@@ -17,10 +17,10 @@ BAD = str(ROOT / "examples" / "feed_bad.xml")
 
 
 class CliTests(unittest.TestCase):
-    def invoke(self, args):
+    def invoke(self, args, command=main):
         stdout = io.StringIO()
         with redirect_stdout(stdout):
-            code = main(args)
+            code = command(args)
         return code, json.loads(stdout.getvalue())
 
     def test_healthy_read_omits_payload_and_paths(self):
@@ -67,10 +67,35 @@ class CliTests(unittest.TestCase):
                     self.assertNotIn(name, out.getvalue())
 
     def test_mixed_feed_formats(self):
-        code, report = self.invoke(["scan", str(ROOT / "prime_feed/examples/before.xml"),
-                                    str(ROOT / "prime_feed/examples/after.xml")])
+        files = [str(ROOT / "prime_feed/examples" / name) for name in ("before.xml", "after.xml")]
+        code, report = self.invoke(["scan", *files])
         self.assertEqual(code, 0)
         self.assertEqual(report["counts"], dict(received=6, new=4, duplicate=2, invalid=0))
+        code, comparison = self.invoke(["diff", *files], feed_main)
+        self.assertEqual(code, 0)
+        self.assertEqual(comparison["changes"]["retitled"], 1)
+        self.assertEqual(comparison["changes"]["unchanged"], 1)
+
+    def test_readable_file_with_conflicting_titles_blocks_comparison(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            original = Path(tmp) / "original.rss"
+            path = Path(tmp) / "conflict.rss"
+            start = b'<rss version="2.0"><channel>'
+            event = b'<item><title>Saturday</title><link>https://example.org/a</link></item>'
+            end = b'</channel></rss>'
+            original.write_bytes(start + event + end)
+            path.write_bytes(start + event + event.replace(b"Saturday", b"Sunday") + end)
+            code, scan = self.invoke(["scan", str(path)])
+            self.assertEqual((code, scan["status"], scan["availability"]), (0, "healthy", 1.0))
+            self.assertEqual(scan["counts"], dict(received=2, new=1, duplicate=1, invalid=0))
+
+            code, inspection = self.invoke(["inspect", str(path)], feed_main)
+            self.assertEqual((code, inspection["conflicts"]), (3, [2]))
+            code, comparison = self.invoke(["diff", str(original), str(path)], feed_main)
+            self.assertEqual((code, comparison["status"]), (2, "partial_error"))
+            self.assertEqual(comparison["after"], inspection)
+            self.assertIsNone(comparison["changes"])
+            self.assertIsNone(comparison["positions"])
 
     def test_symlink_and_directory_are_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

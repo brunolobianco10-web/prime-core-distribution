@@ -2,7 +2,7 @@
 
 [Português brasileiro](README.pt-BR.md) · [MIT](LICENSE) · [Changes](CHANGELOG.md)
 
-A library published three events on Monday and three on Tuesday. Which events changed? These Python tools read local RSS 2.0 and Atom files, measure source availability and compare entries by URL. The examples are fictional. The tools use the standard library and run without a network connection.
+A library published three events on Monday and three on Tuesday. Which events changed? These Python tools check which local RSS 2.0 and Atom files are readable and compare entries by URL. The examples are fictional. The tools use the standard library and run without a network connection.
 
 ## Try the examples
 
@@ -22,6 +22,17 @@ python -m unittest discover -s tests -v
 | `diff` | Which entries changed between two copies of the same feed? | One appeared, one went missing, one changed title and one stayed the same. |
 
 An item may have fallen outside the current publication window. Check the original notice before concluding that an event was canceled. An unreadable file always suppresses the comparison.
+
+## Why a repeated link can mean different things
+
+`scan` reports the fraction of local files it could parse as `availability`. It counts each valid URL once across the batch, regardless of its title. To see how this differs from `diff`, scan the same pair of examples.
+
+```bash
+python -m prime_core scan prime_feed/examples/before.xml prime_feed/examples/after.xml
+```
+
+- **Across files**, the six entries contain four distinct URLs and two repeats. The `diff` report counts one unchanged entry and one title change. Its positions point to item 1 in the first file and entry 3 in the second. Open those XML files to see the reading move from Saturday to Sunday.
+- **Within one file**, two different titles for one URL can still produce a `healthy` scan with zero invalid rows. Run `inspect` to locate the conflict. Until it is resolved, `diff` returns `null` for both `changes` and `positions`.
 
 ## Input and output
 
