@@ -1,12 +1,15 @@
 """Bounded UTF-8 feed reader. No URL is fetched."""
+from collections.abc import Callable
 from pathlib import Path
 import re
+from typing import TypeVar
 from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
 MAX_INPUT = 1_000_000
 MAX_ITEMS = 100
 ATOM = "{http://www.w3.org/2005/Atom}"
+T = TypeVar("T")
 
 
 def read_bounded(path: Path, limit: int = MAX_INPUT) -> bytes:
@@ -38,7 +41,8 @@ def _plain_text(nodes) -> str:
     return (nodes[0].text or "").strip()
 
 
-def _fields(entry, atom):
+def entry_fields(entry: ET.Element, atom: bool) -> tuple[str, str]:
+    """Extract the title and primary URL using the same rules for all readers."""
     if not atom:
         return _plain_text(entry.findall("title")), _plain_text(entry.findall("link"))
     title = _plain_text(entry.findall(ATOM + "title"))
@@ -51,7 +55,9 @@ def _fields(entry, atom):
 class _FeedReader:
     """XMLParser target that builds one record at a time, skipping feed metadata."""
 
-    def __init__(self):
+    def __init__(self, project, record_only):
+        self.project = project
+        self.record_only = record_only
         self.path = []
         self.rows = []
         self.record = None
@@ -80,6 +86,9 @@ class _FeedReader:
         elif tag.rsplit("}", 1)[-1].lower() in ("item", "entry"):
             # Reject disguised or misplaced records even inside skipped metadata.
             self.bad_structure = True
+        elif self.record is None and tag in self.record_only:
+            # A projection may reserve extension tags for individual records.
+            self.bad_structure = True
         self.path.append(tag)
         if self.record is not None:
             self.record.start(tag, attrs)
@@ -97,7 +106,7 @@ class _FeedReader:
         if self.record is not None:
             self.record.end(tag)
             if self.path == self.container:
-                self.rows.append(_fields(self.record.close(), self.atom))
+                self.rows.append(self.project(self.record.close(), self.atom, self.count))
                 self.record = None
 
     def close(self):
@@ -115,6 +124,16 @@ class _FeedReader:
 
 def read_entries(raw: bytes) -> list[tuple[str, str]]:
     """Return (title, URL) pairs. Keep the full title for change detection."""
+    return project_entries(raw, lambda entry, atom, position: entry_fields(entry, atom))
+
+
+def project_entries(raw: bytes, project: Callable[[ET.Element, bool, int], T], *,
+                    record_only: tuple[str, ...] = ()) -> list[T]:
+    """Apply a pure projection to each record, passing its Atom flag and 1-based position.
+
+    Projections run before the last byte is validated. Return data without side
+    effects so an invalid document cannot commit partial results.
+    """
     if not isinstance(raw, bytes):
         raise ValueError("snapshot_unavailable")
     if len(raw) > MAX_INPUT:
@@ -129,6 +148,6 @@ def read_entries(raw: bytes) -> list[tuple[str, str]]:
         encoding = re.search(r"""\bencoding\s*=\s*(['"])([^'"]+)\1""", declaration.group(1))
         if encoding and encoding.group(2).lower() != "utf-8":
             raise ValueError("unsupported_xml_encoding")
-    parser = ET.XMLParser(target=_FeedReader())
+    parser = ET.XMLParser(target=_FeedReader(project, record_only))
     parser.feed(decoded)
     return parser.close()

@@ -12,6 +12,12 @@ Report suspected vulnerabilities privately to the maintainer through an approved
 
 Reporte vulnerabilidades em canal privado aprovado pelo mantenedor. Não poste credenciais ou amostras privadas em issues públicas. Confirmar canal de contato antes do lançamento.
 
+## Radar Fiscal
+
+Use a dedicated, trusted local directory and an empty, new `.sqlite` file. The optional Radar commands store contest IDs, source labels, revisions, dates, positions and SHA-256 file digests without encryption. The same metadata can appear in reports. Use invented labels and synthetic feeds only. Keep the database, journals, local inputs and generated reports out of version control. Keep the original files locally to verify reported digests. Source labels and revision numbers are supplied by the operator. No source is authenticated.
+
+Use uma pasta local confiável e exclusiva e um novo arquivo `.sqlite`. Os comandos opcionais do Radar gravam identificadores de concursos, fontes, revisões, datas, posições e resumos SHA-256 dos arquivos sem criptografia. Esses metadados podem aparecer nos relatórios. Use apenas rótulos inventados e arquivos fictícios. Mantenha o banco, os arquivos auxiliares do SQLite, as entradas locais e os relatórios gerados fora do controle de versão. Guarde os originais localmente para conferir os resumos. A pessoa que importa os dados informa as fontes e as revisões. O Radar não autentica fontes.
+
 ## Feed input limits / Limites de entrada
 
 UTF-8 declarations, RSS structure and reference syntax are checked more strictly. The scanner rejects DTD/entity declarations, oversized inputs, unexpected RSS versions/channel counts and explicit URL credentials, backslashes and control characters. URL checks remain syntactic: no network, DNS or ownership verification. The application still requires trusted local paths; it is not a sandbox or a full XML schema validator. Do not expose it as an untrusted multi-user service without a separate security review.

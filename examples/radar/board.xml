@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:pc="urn:prime:radar:1">
+  <channel>
+    <title>Serra • calendário fictício</title>
+    <item>
+      <title>Autorização</title>
+      <link>https://example.org/serra/2027/04/autorizacao</link>
+      <pc:notice contest="SERRA-2027-04" revision="1"/>
+      <description>Autorização em 15/12/2026</description>
+    </item>
+    <item>
+      <title>Edital 04/2027</title>
+      <link>https://example.org/serra/2027/04</link>
+      <pc:notice contest="SERRA-2027-04" revision="2"/>
+      <description>Edital em 01/03/2027; Inscrições até 10/03/2027; Pagamento até 19/03/2027; Prova em 20/04/2027</description>
+    </item>
+  </channel>
+</rss>

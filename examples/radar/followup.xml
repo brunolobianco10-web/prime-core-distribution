@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:pc="urn:prime:radar:1">
+  <channel>
+    <item>
+      <title>Confirmação de prazo</title>
+      <link>https://example.org/serra/2027/04/prazo</link>
+      <pc:notice contest="SERRA-2027-04" revision="5"/>
+      <description>Inscrições até 17/03/2027</description>
+    </item>
+    <item>
+      <title>Resultado e recursos</title>
+      <link>https://example.org/serra/2027/04/resultado</link>
+      <pc:notice contest="SERRA-2027-04" revision="6"/>
+      <description>Resultado em 05/05/2027; Recursos até 09/05/2027</description>
+    </item>
+    <item>
+      <title>Homologação</title>
+      <link>https://example.org/serra/2027/04/final</link>
+      <pc:notice contest="SERRA-2027-04" revision="7"/>
+      <description>Homologação em 20/05/2027</description>
+    </item>
+  </channel>
+</rss>

@@ -4,6 +4,12 @@
 
 Uma biblioteca anunciou três eventos na segunda e três na terça. O que mudou na programação? Estas ferramentas em Python verificam quais arquivos RSS 2.0 e Atom locais podem ser lidos e comparam as publicações pelo endereço de cada item. Os exemplos são fictícios. A aplicação usa a biblioteca padrão e funciona sem conexão.
 
+## Radar Fiscal · Acompanhe as retificações
+
+O prazo de inscrição passou de 10 para **17 de março** na descrição de um aviso. O título e o link continuaram iguais. Uma segunda fonte repetiu a nova data e uma terceira indicou **16 de março**. Qual data o calendário deve mostrar?
+
+[Execute o exemplo com seis arquivos fictícios](docs/RADAR.pt-BR.md). O novo comando `radar` agrupa as informações por identificador do concurso, revisão e etapa. Uma data em disputa fica em aberto até o esclarecimento. Consulte as evidências e revisões anteriores em JSON ou em um relatório HTML local. O Radar usa um arquivo SQLite escolhido por você. Os comandos `scan`, `inspect` e `diff` abaixo continuam aceitando feeds comuns.
+
 ## Experimente
 
 Use Python 3.11 ou superior na raiz do repositório. A execução dispensa pacotes adicionais, contas e credenciais.

@@ -47,3 +47,15 @@ Execute `python -B tools/measure_scan.py` na raiz. Para comparar as versões, co
 | 2.000 endereços distintos | 20,487 MiB | 2,321 MiB | 78,7 ms | 102,5 ms |
 
 Nessas medições locais, o consumo de memória caiu e a execução demorou mais. O `tracemalloc` mede o pico de alocações rastreadas pelo Python. A memória total do processo, alocações nativas sem rastreamento e a inicialização do Python ficam fora da medição. O tempo inclui o custo do rastreamento. Os resultados variam com o computador, a versão do Python e a estrutura da entrada. Registros extensos, muitos níveis no XML e mais endereços distintos podem mudar o custo.
+
+## Radar Fiscal
+
+[Walkthrough](RADAR.md) · [Guia em português](RADAR.pt-BR.md)
+
+The reader projects each XML entry into dated observations. The scanner and comparator keep the original title and URL projection. Only Radar persists data. A batch keeps the parsed observations from up to 20 files, at most 16,000 field observations. It drops raw XML before reading the next file. A SQLite write transaction serializes updates and compares the candidate dates before and after the entire batch. An index on contest, field, descending revision and date supports that lookup. A changed link cannot split a contest because the operator supplies its stable ID.
+
+A primary key orders observations by contest, revision, field, date, source, file digest and position. Replay groups adjacent rows first by revision and field and then by date. Multiple dates at the same revision remain visible. Replaying a contest takes one pass over its ordered rows. Full history retains all events and evidence. Current-only output keeps the latest event and its evidence per field plus the active group. The database grows as new evidence arrives. Preserve the input files and use a fresh database to rebuild from a corrected set.
+
+O leitor extrai observações datadas de cada registro XML. A varredura e a comparação originais continuam usando título e endereço. Apenas o Radar persiste dados. Um lote retém as observações de até 20 arquivos, no máximo 16.000 campos datados. O programa libera o XML bruto antes de ler o próximo arquivo. Uma transação SQLite serializa as gravações e compara datas candidatas antes e depois do lote inteiro. A consulta usa um índice por concurso, etapa, revisão decrescente e data. O identificador fornecido mantém a continuidade quando o endereço muda.
+
+A chave primária ordena os registros por concurso, revisão, etapa, data, fonte, resumo do arquivo e posição. Uma única passagem pelas linhas ordenadas reúne as evidências de cada data por revisão e etapa. Datas divergentes continuam visíveis. O histórico completo retém todos os eventos e evidências. A consulta de estado atual guarda o último evento de cada etapa com suas evidências e o grupo em processamento. O banco cresce com as evidências. Preserve os arquivos originais e use uma base nova para reconstruir o histórico a partir de dados corrigidos.
