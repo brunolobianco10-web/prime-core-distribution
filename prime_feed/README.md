@@ -27,6 +27,7 @@ The first command checks a file for invalid entries, duplicates and conflicting 
 
 - **Did a date change?** If only the description moves an event from Saturday to Sunday, the comparison still reports it as `unchanged`. Check the event notice for details outside the title and URL.
 - **Did every item disappear?** A valid empty feed can produce `healthy` with every distinct URL marked `missing`. Check the source and publication window. A zero-byte file fails parsing and suppresses the comparison.
+- **Did the export fail?** Text such as `Export failed` directly inside `rss`, `channel` or Atom `feed` can look like an empty result. The reader rejects this text, escaped records at those levels and misplaced or miscapitalized `item` and `entry` elements, even in extensions. Look for `unexpected_record_structure` or `misplaced_rss_item`. Text inside metadata such as a feed title is allowed. A well-formed empty export can still be incomplete.
 - **Where is the change?** Positions refer to the original rows, starting at 1. Identical duplicates keep their first position. Reverse the example files and entry 2 in `after.xml` becomes `missing`, while entry 3 in `before.xml` becomes `added`.
 
 ## Comparison rules

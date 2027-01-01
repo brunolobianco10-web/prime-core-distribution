@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from prime_feed.cli import SnapshotParser, load_snapshot
-from .core import MAX_SOURCES, collect_snapshots, exit_status
+from .core import MAX_SOURCES, _collect_sources, exit_status
 
 
 def main(argv=None):
@@ -15,11 +15,11 @@ def main(argv=None):
     if len(args.snapshots) > MAX_SOURCES:
         print(json.dumps({"status": "invalid_input"}))
         return 2
-    snapshots = {
-        f"source_{i}": load_snapshot(path)
+    paths = {
+        f"source_{i}": path
         for i, path in enumerate(args.snapshots, start=1)
     }
-    report, _ = collect_snapshots(snapshots)
+    report, _ = _collect_sources(paths, load_snapshot)
     print(json.dumps(report, indent=2))
     return exit_status(report)
 

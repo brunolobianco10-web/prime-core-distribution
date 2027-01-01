@@ -23,35 +23,44 @@ def parse_snapshot(raw):
 
 def collect_snapshots(snapshots, seen=()):
     """Count a link once across files. Keep the optional deduplication set in memory."""
+    return _collect_sources(snapshots, lambda raw: raw, seen)
+
+
+def _scan_source(name, raw, counts, memory):
+    """Keep the input and parsed rows scoped to one source."""
+    try:
+        rows = read_entries(raw)
+    except (ParseError, UnicodeError):
+        return {"source_id": name, "ok": False, "error_code": "invalid_xml_or_encoding"}
+    except ValueError as error:
+        # read_entries uses constant codes for structure, size and availability.
+        return {"source_id": name, "ok": False, "error_code": str(error)}
+
+    for title, url in rows:
+        counts["received"] += 1
+        if not title or not safe_reference(url):
+            counts["invalid"] += 1
+            continue
+        uid = hashlib.sha256(url.encode("utf-8")).hexdigest()
+        if uid in memory:
+            counts["duplicate"] += 1
+        else:
+            memory.add(uid)
+            counts["new"] += 1
+    return {"source_id": name, "ok": True, "items": len(rows)}
+
+
+def _collect_sources(snapshots, load, seen=()):
+    """Resolve each value only when needed, so the CLI can pass paths."""
     if not isinstance(snapshots, dict) or not 1 <= len(snapshots) <= MAX_SOURCES:
         raise ValueError("invalid_snapshot_count")
     memory = set(seen)
     sources = []
     counts = {"received": 0, "new": 0, "duplicate": 0, "invalid": 0}
-    for name, raw in snapshots.items():
+    for name, source in snapshots.items():
         if not isinstance(name, str) or not ID.fullmatch(name):
             raise ValueError("invalid_id")
-        try:
-            rows = read_entries(raw)
-        except (ParseError, UnicodeError):
-            sources.append({"source_id": name, "ok": False, "error_code": "invalid_xml_or_encoding"})
-            continue
-        except ValueError as error:
-            # read_entries uses constant codes for structure, size and availability.
-            sources.append({"source_id": name, "ok": False, "error_code": str(error)})
-            continue
-        sources.append({"source_id": name, "ok": True, "items": len(rows)})
-        for title, url in rows:
-            counts["received"] += 1
-            if not title or not safe_reference(url):
-                counts["invalid"] += 1
-                continue
-            uid = hashlib.sha256(url.encode("utf-8")).hexdigest()
-            if uid in memory:
-                counts["duplicate"] += 1
-            else:
-                memory.add(uid)
-                counts["new"] += 1
+        sources.append(_scan_source(name, load(source), counts, memory))
 
     good = sum(source["ok"] for source in sources)
     total = len(sources)

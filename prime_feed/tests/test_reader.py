@@ -18,6 +18,45 @@ ENTRY = '<entry><title>One</title><link href="https://example.org/1"/></entry>'
 
 
 class ReaderTests(unittest.TestCase):
+    def test_corrupt_exports_do_not_produce_spurious_additions_or_removals(self):
+        invalid = (
+            atom('Export failed'),
+            rss('<title>Calendar</title>Export failed'),
+            b'<rss version="2.0">Export failed<channel/></rss>',
+            b'<rss version="2.0"><channel/>Export failed</rss>',
+            atom(ENTRY + ' &lt;entry/&gt;'),
+            rss('<![CDATA[' + ITEM + ']]>'),
+            atom(ENTRY.replace('entry', 'Entry')),
+            rss(ITEM.replace('item', 'ITEM')),
+            rss(ITEM + '<extension><ItEm/></extension>'),
+        )
+        good = rss(ITEM)
+        for raw in invalid:
+            with self.subTest(raw=raw):
+                self.assertEqual(inspect_snapshot(raw), {
+                    "ok": False, "error_code": "unexpected_record_structure",
+                })
+                for pair in ((good, raw), (raw, good)):
+                    report = compare_snapshots(*pair)
+                    self.assertEqual(report["status"], "partial_error")
+                    self.assertIsNone(report["changes"])
+                    self.assertIsNone(report["positions"])
+
+    def test_formatted_empty_feeds_and_metadata_are_valid(self):
+        metadata = '\n  <title>Library</title>\n<!-- Update -->\t'
+        for raw in (rss(metadata + '<description>&lt;item/&gt;</description>'),
+                    atom(metadata + '<subtitle><![CDATA[<entry/>]]></subtitle>')):
+            with self.subTest(raw=raw):
+                self.assertEqual(read_entries(raw), [])
+                self.assertEqual(compare_snapshots(rss(ITEM), raw)["changes"]["missing"], 1)
+        rich = ITEM.replace('</item>', '<description>See <b>map</b> here</description></item>')
+        self.assertEqual(read_entries(rss(metadata + rich)), read_entries(atom(metadata + ENTRY)))
+
+    def test_invalid_xml_takes_precedence_over_partial_records(self):
+        for raw in (rss(ITEM)[:-1], atom(ENTRY * 101)[:-1], rss('Export failed')[:-1]):
+            with self.subTest(length=len(raw)):
+                self.assertEqual(inspect_snapshot(raw)["error_code"], "invalid_xml_or_encoding")
+
     def test_misplaced_records_do_not_look_like_an_empty_calendar(self):
         invalid = [
             atom('<entries>' + ENTRY + '</entries>'),

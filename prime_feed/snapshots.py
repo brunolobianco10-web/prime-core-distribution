@@ -48,29 +48,69 @@ def _fields(entry, atom):
     return title, links[0] if len(links) == 1 else ""
 
 
-def _records(root):
-    atom = root.tag == ATOM + "feed"
-    if atom:
-        entries = root.findall(ATOM + "entry")
-    elif root.tag == "rss":
-        if root.get("version") != "2.0":
-            raise ValueError("unsupported_rss_version")
-        if root.findall("item"):
-            raise ValueError("misplaced_rss_item")
-        channels = root.findall("channel")
-        if len(channels) != 1:
+class _FeedReader:
+    """XMLParser target that builds one record at a time, skipping feed metadata."""
+
+    def __init__(self):
+        self.path = []
+        self.rows = []
+        self.record = None
+        self.root_error = None
+        self.channels = 0
+        self.count = 0
+        self.bad_structure = False
+
+    def start(self, tag, attrs):
+        if not self.path:
+            self.atom = tag == ATOM + "feed"
+            self.container = [tag] if self.atom else ["rss", "channel"]
+            self.record_tag = ATOM + "entry" if self.atom else "item"
+            if tag == "rss" and attrs.get("version") != "2.0":
+                self.root_error = "unsupported_rss_version"
+            elif tag != "rss" and not self.atom:
+                self.root_error = "unsupported_feed"
+        elif self.path == ["rss"] and tag == "channel":
+            self.channels += 1
+        elif self.path == ["rss"] and tag == "item":
+            self.root_error = self.root_error or "misplaced_rss_item"
+        elif self.path == self.container and tag == self.record_tag:
+            self.count += 1
+            if self.count <= MAX_ITEMS:
+                self.record = ET.TreeBuilder()
+        elif tag.rsplit("}", 1)[-1].lower() in ("item", "entry"):
+            # Reject disguised or misplaced records even inside skipped metadata.
+            self.bad_structure = True
+        self.path.append(tag)
+        if self.record is not None:
+            self.record.start(tag, attrs)
+
+    def data(self, text):
+        if self.record is not None:
+            self.record.data(text)
+        elif self.path == self.container or self.path == ["rss"]:
+            # Escaped records and export errors can resemble an empty feed.
+            if text.strip(" \t\r\n"):
+                self.bad_structure = True
+
+    def end(self, tag):
+        self.path.pop()
+        if self.record is not None:
+            self.record.end(tag)
+            if self.path == self.container:
+                self.rows.append(_fields(self.record.close(), self.atom))
+                self.record = None
+
+    def close(self):
+        # Wait for well-formed XML before reporting structural errors or rows.
+        if self.root_error:
+            raise ValueError(self.root_error)
+        if not self.atom and self.channels != 1:
             raise ValueError("invalid_rss_channel_count")
-        entries = channels[0].findall("item")
-    else:
-        raise ValueError("unsupported_feed")
-    if len(entries) > MAX_ITEMS:
-        raise ValueError("too_many_items")
-    # A wrong namespace or wrapper can otherwise look like a valid empty feed.
-    records = {node for node in root.iter()
-               if node.tag.rsplit("}", 1)[-1] in ("entry", "item")}
-    if records != set(entries):
-        raise ValueError("unexpected_record_structure")
-    return [_fields(entry, atom) for entry in entries]
+        if self.count > MAX_ITEMS:
+            raise ValueError("too_many_items")
+        if self.bad_structure:
+            raise ValueError("unexpected_record_structure")
+        return self.rows
 
 
 def read_entries(raw: bytes) -> list[tuple[str, str]]:
@@ -89,4 +129,6 @@ def read_entries(raw: bytes) -> list[tuple[str, str]]:
         encoding = re.search(r"""\bencoding\s*=\s*(['"])([^'"]+)\1""", declaration.group(1))
         if encoding and encoding.group(2).lower() != "utf-8":
             raise ValueError("unsupported_xml_encoding")
-    return _records(ET.fromstring(decoded))
+    parser = ET.XMLParser(target=_FeedReader())
+    parser.feed(decoded)
+    return parser.close()
