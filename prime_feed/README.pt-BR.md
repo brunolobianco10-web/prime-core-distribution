@@ -27,6 +27,7 @@ O primeiro comando aponta entradas inválidas, duplicatas e títulos conflitante
 
 - **A data mudou?** Se a mudança de sábado para domingo constar apenas na descrição do evento, ele ainda contará como `unchanged`. Consulte o aviso para conferir detalhes além do título e do endereço.
 - **Todos os itens sumiram?** Um feed vazio com estrutura válida pode gerar `healthy` e marcar cada endereço distinto como `missing`. Confira a fonte e o período de publicação. Um arquivo de zero bytes causa erro de leitura e impede a comparação.
+- **A exportação falhou?** Um texto como `Export failed` diretamente em `rss`, `channel` ou `feed` do Atom pode parecer uma lista vazia. O leitor rejeita esse texto, registros escapados nesses níveis e elementos `item` ou `entry` fora de posição ou com capitalização incorreta, inclusive em extensões. Confira os códigos `unexpected_record_structure` e `misplaced_rss_item`. Textos em metadados como o título do feed são permitidos. Mesmo uma exportação vazia com estrutura válida pode estar incompleta.
 - **Onde está a mudança?** As posições correspondem às entradas originais, a partir de 1. Repetições idênticas mantêm a primeira posição. Inverta os arquivos do exemplo e a entrada 2 de `after.xml` passará a constar como `missing`, enquanto a entrada 3 de `before.xml` passará a constar como `added`.
 
 ## Regras da comparação

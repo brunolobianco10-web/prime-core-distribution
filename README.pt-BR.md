@@ -34,6 +34,12 @@ python -m prime_core scan prime_feed/examples/before.xml prime_feed/examples/aft
 - **Entre arquivos**, as seis entradas contêm quatro endereços distintos e duas repetições. O relatório de `diff` conta um item inalterado e uma mudança de título. As posições indicam o item 1 do primeiro arquivo e a entrada 3 do segundo. Abra os dois arquivos XML para ver que a leitura passou de sábado para domingo.
 - **No mesmo arquivo**, dois títulos diferentes para um único endereço ainda podem gerar um resultado `healthy` em `scan`, com zero entradas inválidas. Use `inspect` para localizar o conflito. Enquanto ele persistir, `diff` retorna `null` em `changes` e `positions`.
 
+## Como testar o leitor sob carga
+
+Uma falha de exportação pode parecer um calendário vazio. Agora o leitor suspende a comparação ao encontrar texto solto como `Export failed` diretamente no canal. Os [testes de comparação](prime_feed/tests/test_invariants.py) conferem 7.225 pares curtos de RSS e Atom com um cálculo independente baseado em conjuntos.
+
+A varredura lê um arquivo por vez. Para medir o consumo de memória e o tempo de execução no seu computador, execute `python tools/measure_scan.py`. Veja o [método e os limites](docs/ARCHITECTURE.md#teste-em-lote).
+
 ## Entradas e resultados
 
 - Use apenas arquivos locais confiáveis com dados fictícios e extensão `.xml`, `.rss` ou `.atom`. Cada arquivo deve estar em UTF-8, ter até 1.000.000 de bytes e conter no máximo 100 itens. Mantenha dados pessoais, regulados e confidenciais, credenciais e links privados fora dos arquivos.

@@ -34,6 +34,12 @@ python -m prime_core scan prime_feed/examples/before.xml prime_feed/examples/aft
 - **Across files**, the six entries contain four distinct URLs and two repeats. The `diff` report counts one unchanged entry and one title change. Its positions point to item 1 in the first file and entry 3 in the second. Open those XML files to see the reading move from Saturday to Sunday.
 - **Within one file**, two different titles for one URL can still produce a `healthy` scan with zero invalid rows. Run `inspect` to locate the conflict. Until it is resolved, `diff` returns `null` for both `changes` and `positions`.
 
+## Check the reader under load
+
+A failed export can look like an empty calendar. The reader now blocks comparisons when it finds stray text such as `Export failed` directly in the channel. The [comparison tests](prime_feed/tests/test_invariants.py) check 7,225 short RSS and Atom pairs against an independent set model.
+
+The scanner reads one file at a time. To measure the memory and time trade-off on your machine, run `python tools/measure_scan.py`. See the [method and limits](docs/ARCHITECTURE.md#batch-measurement).
+
 ## Input and output
 
 - Use only synthetic, trusted local files with a `.xml`, `.rss` or `.atom` extension. Each must be UTF-8, at most 1,000,000 bytes and contain at most 100 entries. Avoid personal, regulated or confidential data, credentials and private links.
