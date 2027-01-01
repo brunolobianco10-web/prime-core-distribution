@@ -31,7 +31,7 @@ An item may have fallen outside the current publication window. Check the origin
 python -m prime_core scan prime_feed/examples/before.xml prime_feed/examples/after.xml
 ```
 
-- **Across files**, the six entries contain four distinct URLs and two repeats. The `diff` report shows that one repeated URL kept its title and the other changed from Saturday to Sunday.
+- **Across files**, the six entries contain four distinct URLs and two repeats. The `diff` report counts one unchanged entry and one title change. Its positions point to item 1 in the first file and entry 3 in the second. Open those XML files to see the reading move from Saturday to Sunday.
 - **Within one file**, two different titles for one URL can still produce a `healthy` scan with zero invalid rows. Run `inspect` to locate the conflict. Until it is resolved, `diff` returns `null` for both `changes` and `positions`.
 
 ## Input and output

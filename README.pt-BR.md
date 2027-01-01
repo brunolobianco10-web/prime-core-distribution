@@ -31,7 +31,7 @@ O campo `availability` do comando `scan` mostra a fração dos arquivos locais q
 python -m prime_core scan prime_feed/examples/before.xml prime_feed/examples/after.xml
 ```
 
-- **Entre arquivos**, as seis entradas contêm quatro endereços distintos e duas repetições. O relatório de `diff` mostra que um dos links repetidos manteve o título e o outro passou de sábado para domingo.
+- **Entre arquivos**, as seis entradas contêm quatro endereços distintos e duas repetições. O relatório de `diff` conta um item inalterado e uma mudança de título. As posições indicam o item 1 do primeiro arquivo e a entrada 3 do segundo. Abra os dois arquivos XML para ver que a leitura passou de sábado para domingo.
 - **No mesmo arquivo**, dois títulos diferentes para um único endereço ainda podem gerar um resultado `healthy` em `scan`, com zero entradas inválidas. Use `inspect` para localizar o conflito. Enquanto ele persistir, `diff` retorna `null` em `changes` e `positions`.
 
 ## Entradas e resultados
