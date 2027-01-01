@@ -6,7 +6,7 @@ Compare two local copies of a publication feed. A library posts three events on 
 
 ## Try it offline
 
-Use Python 3.11+ from the directory containing `prime_feed/`. You can copy that folder alone, including the examples, tests and license. No package installation is required.
+Use Python 3.11+ from the directory containing `prime_feed/`. The tool and its tests use only the Python standard library. The folder runs independently of `prime_core/`. If you redistribute it, include the [MIT license](LICENSE) with its copyright and permission notices.
 
 ```bash
 python -m prime_feed inspect prime_feed/examples/before.xml
@@ -23,12 +23,18 @@ The first command checks a file for invalid entries, duplicates and conflicting 
 | `retitled` | Before 1 → after 3 | The reading changed from Saturday to Sunday in the title. Check the original notice to confirm the date. |
 | `unchanged` | Count of 1 | Oficina de escrita kept its URL and title despite moving. |
 
+## Check the result before acting
+
+- **Did a date change?** If only the description moves an event from Saturday to Sunday, the comparison still reports it as `unchanged`. Check the event notice for details outside the title and URL.
+- **Did every item disappear?** A valid empty feed can produce `healthy` with every distinct URL marked `missing`. Check the source and publication window. A zero-byte file fails parsing and suppresses the comparison.
+- **Where is the change?** Positions refer to the original rows, starting at 1. Identical duplicates keep their first position. Reverse the example files and entry 2 in `after.xml` becomes `missing`, while entry 3 in `before.xml` becomes `added`.
+
 ## Comparison rules
 
 - Choose two snapshots of **the same source**, older first. The application does not fetch links, verify origin, infer dates or check whether an event was canceled.
 - Each entry needs a single title with text and no nested elements, and one HTTPS link. Atom uses the alternate link, including an omitted `rel`. Multiple alternates are ambiguous. The URL check requires a dotted host with no empty labels, no credentials, at most 2,048 characters and either no port or port 443.
 - Matching uses the exact URL after XML decoding and trimming. A changed query or path can appear as a missing item and an addition. Identical repeats count once. Two titles for one URL in the same file block comparison. Only the title and URL determine changes.
-- Supply UTF-8 RSS 2.0 with one direct channel and direct items, or Atom with direct entries in the Atom namespace. Each file can contain up to 1,000,000 bytes and 100 entries. DTDs and entity declarations are rejected. This reader checks a subset of the formats. A supported empty feed is valid.
+- Supply UTF-8 RSS 2.0 with one direct channel and direct items, or Atom with direct entries in the Atom namespace. Each file can contain up to 1,000,000 bytes and 100 entries. This reader checks a subset of the formats. A conservative text check rejects `<!DOCTYPE` and `<!ENTITY` markers even in XML comments. In that case the report shows `xml_declaration_forbidden`.
 - The JSON contains counts, positions and diagnostic codes. It omits titles, links and paths. Use synthetic data only. Both commands expect regular local files with the extension `.xml`, `.rss` or `.atom`. Keep credentials, personal data and confidential content out of inputs.
 
 ## Exit codes

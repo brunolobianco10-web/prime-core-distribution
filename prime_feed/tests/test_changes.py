@@ -35,6 +35,46 @@ class SnapshotChangeTests(unittest.TestCase):
         report = compare_snapshots(rss(ENTRY, ENTRY), rss(ENTRY, ENTRY, ENTRY))
         self.assertEqual(report["changes"], dict(added=0, missing=0, retitled=0, unchanged=1))
 
+    def test_reversing_files_swaps_first_positions_even_with_duplicates(self):
+        before = rss(ENTRY, ENTRY, ("Old event", URL + "2"))
+        new = ("New event", URL + "3")
+        revised = ("Revised title", URL)
+        after = rss(new, new, revised, revised)
+        forward = compare_snapshots(before, after)
+        reverse = compare_snapshots(after, before)
+        self.assertEqual(forward["before"]["duplicates"], [2])
+        self.assertEqual(forward["after"]["duplicates"], [2, 4])
+        self.assertEqual(forward["positions"],
+                         dict(added=[1], missing=[3], retitled=[dict(before=1, after=3)]))
+        self.assertEqual(reverse["positions"],
+                         dict(added=[3], missing=[1], retitled=[dict(before=3, after=1)]))
+
+    def test_unchanged_title_and_link_can_hide_a_date_change(self):
+        event = rss(ENTRY)
+        before = event.replace(b"</item>", b"<description>Saturday</description></item>")
+        after = before.replace(b"Saturday", b"Sunday")
+        report = compare_snapshots(before, after)
+        self.assertEqual(report["changes"], dict(added=0, missing=0, retitled=0, unchanged=1))
+
+    def test_empty_atom_feed_and_zero_byte_file_have_different_meanings(self):
+        before = rss(ENTRY, ENTRY, ("Second event", URL + "2"))
+        empty = compare_snapshots(before, b'<feed xmlns="http://www.w3.org/2005/Atom"/>')
+        self.assertEqual(empty["status"], "healthy")
+        self.assertEqual(empty["changes"]["missing"], 2)
+        self.assertEqual(empty["positions"]["missing"], [1, 3])
+        unreadable = compare_snapshots(before, b"")
+        self.assertEqual(unreadable["status"], "partial_error")
+        self.assertIsNone(unreadable["changes"])
+        self.assertIsNone(unreadable["positions"])
+
+    def test_declaration_marker_in_a_comment_suppresses_comparison(self):
+        # The reader screens raw text before XML parsing, including comments.
+        after = b"<!-- Example: <!DOCTYPE html> -->" + rss(ENTRY)
+        report = compare_snapshots(rss(ENTRY), after)
+        self.assertEqual(report["after"]["error_code"], "xml_declaration_forbidden")
+        self.assertIsNone(report["changes"])
+        self.assertIsNone(report["positions"])
+
     def test_path_and_query_case_are_significant(self):
         for other in ("https://example.org/A?q=X", URL + "?q=x"):
             with self.subTest(other=other):
